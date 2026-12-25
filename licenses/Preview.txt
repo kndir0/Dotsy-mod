@@ -1,0 +1,27 @@
+﻿DOTSY MOD  •  UI REVIEW
+
+Сборка интерфейса для re³MargyT 2.5.2 на основе предоставленных пользователем
+файлов. Права на исходные компоненты принадлежат их авторам.
+Проект не связан с Nothing, TikTok или авторами MargyT.
+Знак восстановлен по присланному в чат референсу.
+
+Dotsy Matrix — собственный матричный шрифт для этого макета и патча.
+Dotsy Text — производный шрифт DotGothic16 Regular, DotGothic16 Project Authors.
+Изменены боковые интервалы кириллицы и имя. Лицензия SIL Open Font License 1.1.
+https://github.com/google/fonts/tree/main/ofl/dotgothic16
+См. after-approval\dotsy_build\resources\assets\dotsy\OFL.txt.
+
+Иллюстративные фотографии для макета. В файлы Android они не входят.
+https://unsplash.com/license
+https://www.pexels.com/license/
+
+man   https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=850&q=82&fm=jpg
+music   https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=850&q=82&fm=jpg
+music2   https://images.pexels.com/photos/164853/pexels-photo-164853.jpeg?auto=compress&cs=tinysrgb&w=850
+listener   https://images.pexels.com/photos/3756766/pexels-photo-3756766.jpeg?auto=compress&cs=tinysrgb&w=850
+tabby   https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=850&q=82&fm=jpg
+gray   https://images.unsplash.com/photo-1518791841217-8f162f1e1131?auto=format&fit=crop&w=850&q=82&fm=jpg
+eyes   https://images.unsplash.com/photo-1495360010541-f48722b34f7d?auto=format&fit=crop&w=850&q=82&fm=jpg
+kitty   https://images.unsplash.com/photo-1513245543132-31f507417b26?auto=format&fit=crop&w=850&q=82&fm=jpg
+cat   https://images.unsplash.com/photo-1574158622682-e40e69881006?auto=format&fit=crop&w=850&q=82&fm=jpg
+music5   https://images.pexels.com/photos/1649771/pexels-photo-1649771.jpeg?auto=compress&cs=tinysrgb&w=850

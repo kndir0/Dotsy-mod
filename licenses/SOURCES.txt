@@ -1,0 +1,28 @@
+Local Windows build tools, unchanged upstream JARs, Apache License 2.0
+The embedded license and notice files are retained in each archive.
+
+Apktool 3.0.3 — Ryszard Wiśniewski, Connor Tumbleson and contributors
+https://apktool.org/
+https://github.com/iBotPeaches/Apktool/releases/download/v3.0.3/apktool_3.0.3.jar
+SHA-256 dbf930b076c6b9be08d57c449cacefc3bdd6b71ebd59b3066fc0e1f5b14f9423
+
+ARSCLib 1.3.8 — REAndroid
+https://github.com/REAndroid/ARSCLib
+https://repo.maven.apache.org/maven2/io/github/reandroid/ARSCLib/1.3.8/ARSCLib-1.3.8.jar
+SHA-256 98a6d87d05b2f772468639cf20d6cf5d742794b56192cafb22bf39c697c64065
+
+apksig 8.7.3 — Android Open Source Project
+https://android.googlesource.com/platform/tools/apksig/
+https://dl.google.com/dl/android/maven2/com/android/tools/build/apksig/8.7.3/apksig-8.7.3.jar
+SHA-256 c070ed1394629d74641aa0906f60b2ffa1ee77e6366a1f93437f59717b1aeb89
+
+This list applies to the build tools only. Modified files in patch/smali_classes58/cat/narezany/margyt
+are based on user-supplied re³MargyT 2.5.2 files and retain the original authors' rights.
+No affiliation with Nothing, TikTok or the MargyT developers.
+
+DotGothic16 Regular, DotGothic16 Project Authors, SIL OFL 1.1.
+DotsyText.ttf is a modified version with adjusted Cyrillic side bearings.
+This derivative is renamed and distributed under the same SIL OFL 1.1.
+The full license is in resources/assets/dotsy/OFL.txt.
+https://github.com/google/fonts/tree/main/ofl/dotgothic16
+Dotsy Matrix is a custom 5 × 7 display face made for this patch.
