@@ -1,0 +1,5 @@
+Roboto Slab
+Copyright 2018 The Roboto Slab Project Authors (https://github.com/googlefonts/robotoslab)
+Apache License 2.0, see Slab350-LICENSE.txt
+Source: https://github.com/google/fonts/tree/main/apache/robotoslab
+For Dotsy, the variable font was instantiated as a static font at weight 350 with fontTools, with this change noted in the description.

@@ -1,0 +1,13 @@
+<resources>
+    <string name="dotsy_app_name">Dotsy Mod</string>
+    <color name="dotsy_paper">#FF000000</color>
+    <color name="dotsy_ink">#FFFFFFFF</color>
+    <color name="dotsy_line">#FF353535</color>
+    <color name="dotsy_critical">#FFD71921</color>
+    <style name="Dotsy" parent="@android:style/Theme.NoTitleBar">
+        <item name="android:fontFamily">serif</item>
+        <item name="android:colorAccent">@color/dotsy_ink</item>
+        <item name="android:textColorPrimary">@color/dotsy_ink</item>
+        <item name="android:windowBackground">@color/dotsy_paper</item>
+    </style>
+</resources>
