@@ -1,0 +1,144 @@
+--- a/desktop/Fork.java
++++ b/desktop/Fork.java
+@@ -118,7 +118,105 @@
+         need(Files.isRegularFile(TEMP.resolve("ready.txt")) && Files.isRegularFile(WORK.resolve(SMALI+"/dev/dotsy/mod/Entry.smali")),"Сначала выполните prepare.");
+         need(!Files.exists(RESULT),"Сначала переименуйте предыдущий APK.");
+         apktool("b","-f",WORK.toString(),"-o",UNSIGNED.toString());
+-        try(var z=new ZipFile(UNSIGNED.toFile())){check(z);}
++        repairUnsigned();
++    }
++    // APK entry names are case-sensitive, and may end in a dot or a space.
++    // Never use a filesystem Path to reconstruct an entry name.
++    static boolean resource(String name){
++        return name.startsWith("res/") || name.startsWith("assets/") ||
++               name.startsWith("lib/") || name.equals("resources.arsc");
++    }
++    static boolean exact(ZipEntry e,String name){
++        return e!=null && !e.isDirectory() && e.getName().equals(name);
++    }
++    static void copyEntry(ZipOutputStream target,ZipFile archive,ZipEntry from,byte[] buffer)throws IOException {
++        var entry=new ZipEntry(from.getName());
++        entry.setMethod(from.getMethod());
++        entry.setSize(from.getSize());
++        entry.setCrc(from.getCrc());
++        if(from.getTime()>=0)entry.setTime(from.getTime());
++        if(from.getMethod()==ZipEntry.STORED)entry.setCompressedSize(from.getSize());
++        target.putNextEntry(entry);
++        CRC32 crc=new CRC32();
++        long total=0;
++        try(var stream=archive.getInputStream(from)){
++            for(int n;(n=stream.read(buffer))!=-1;){
++                target.write(buffer,0,n);
++                total+=n;
++                crc.update(buffer,0,n);
++            }
++        }
++        target.closeEntry();
++        need(total==from.getSize() && crc.getValue()==from.getCrc(),"Ошибка чтения записи APK «"+from.getName()+"»");
++    }
++    static boolean restoreResources(Path fixed)throws Exception{
++        var id=new Identity();
++        try(var base=new ZipFile(APK.toFile());var candidate=new ZipFile(UNSIGNED.toFile())){
++            id.inspect(Identity.read(base));
++            id.verify(Identity.read(candidate));
++            Set<String> icons=new HashSet<>(Files.readAllLines(TEMP.resolve("icons.txt")));
++            for(String icon:icons){
++                need(icon.startsWith("res/") && exact(base.getEntry(icon),icon) && exact(candidate.getEntry(icon),icon),
++                     "Не найден изменённый значок Dotsy «"+icon+"». Проверьте проект.");
++            }
++            int missing=0,changed=0,extra=0;
++            for(var entries=base.entries();entries.hasMoreElements();){
++                var src=entries.nextElement();String name=src.getName();
++                if(src.isDirectory() || !resource(name) || icons.contains(name))continue;
++                var cur=candidate.getEntry(name);
++                if(!exact(cur,name))missing++;
++                else if(src.getSize()!=cur.getSize() || src.getCrc()!=cur.getCrc() || src.getMethod()!=cur.getMethod())changed++;
++                else continue;
++                if(missing+changed<=6)System.out.println("Восстановление из MargyT.apk   «"+name+"»");
++            }
++            for(var entries=candidate.entries();entries.hasMoreElements();){
++                var e=entries.nextElement();String name=e.getName();
++                if(!e.isDirectory() && resource(name) && !exact(base.getEntry(name),name))extra++;
++            }
++            if(missing+changed+extra==0)return false;
++            System.out.println("Пропущено "+missing+", отличается содержимое или сжатие "+changed+", лишних путей "+extra+".");
++            System.out.println("Копирую ресурсы напрямую между APK. Не закрывайте окно.");
++            byte[] buffer=new byte[128*1024];
++            try(var z=new ZipOutputStream(new BufferedOutputStream(Files.newOutputStream(fixed),buffer.length))){
++                z.setLevel(Deflater.BEST_SPEED);
++                // Use Dotsy's manifest, compiled DEX, other entries and selected icons.
++                // Original signatures and signing blocks are never copied from the base.
++                for(var entries=candidate.entries();entries.hasMoreElements();){
++                    var e=entries.nextElement();
++                    if(!e.isDirectory() && (!resource(e.getName()) || icons.contains(e.getName())))
++                        copyEntry(z,candidate,e,buffer);
++                }
++                for(var entries=base.entries();entries.hasMoreElements();){
++                    var e=entries.nextElement();
++                    if(!e.isDirectory() && resource(e.getName()) && !icons.contains(e.getName()))
++                        copyEntry(z,base,e,buffer);
++                }
++            }
++            return true;
++        }
++    }
++    static void repairUnsigned()throws Exception{
++        need(Files.isRegularFile(UNSIGNED),"Не найден "+UNSIGNED+". Запустите REBUILD.cmd.");
++        need(Files.isRegularFile(TEMP.resolve("icons.txt")),"Не найден temp\\icons.txt. Проверьте папку подготовки.");
++        Path fixed=Files.createTempFile(TEMP,"recover-",".apk");
++        try{
++            boolean repaired=restoreResources(fixed);
++            try(var file=new ZipFile((repaired?fixed:UNSIGNED).toFile())){check(file);}
++            if(!repaired)return;
++            // Close all ZIP handles before moving files on Windows.
++            Path backup=Files.createTempDirectory(TEMP,"before-repair-").resolve("unsigned.apk");
++            Files.move(UNSIGNED,backup);
++            try{Files.move(fixed,UNSIGNED);}
++            catch(IOException problem){
++                try{Files.move(backup,UNSIGNED);}
++                catch(IOException rollback){
++                    problem.addSuppressed(rollback);
++                    System.err.println("Исходная сборка сохранена в "+backup);
++                }
++                throw problem;
++            }
++            System.out.println("Ресурсы восстановлены. Предыдущая сборка сохранена в "+backup);
++        }finally{Files.deleteIfExists(fixed);}
+     }
+     static void check(ZipFile out)throws Exception{
+         var id=new Identity();
+@@ -128,15 +226,16 @@
+             int keep=0;
+             for(var entries=base.entries();entries.hasMoreElements();){
+                 var old=entries.nextElement();String name=old.getName();
+-                if(old.isDirectory() || !(name.startsWith("lib/") || name.startsWith("assets/") || name.startsWith("res/") || name.equals("resources.arsc") || DEX.matcher(name).matches()))continue;
+-                var e=out.getEntry(name);need(e!=null,"После сборки потерян файл "+name);
++                if(old.isDirectory() || !(resource(name) || DEX.matcher(name).matches()))continue;
++                var e=out.getEntry(name);need(exact(e,name),"После сборки потерян файл «"+name+"»");
+                 var dex=DEX.matcher(name);
+                 if(dex.matches()){
+                     String folder=dex.group(1)==null?"smali":"smali_classes"+dex.group(1);
+                     if(Files.isDirectory(WORK.resolve(folder)))continue;
+                 }
+                 if(icons.contains(name))continue;
+-                need(e.getSize()==old.getSize() && e.getCrc()==old.getCrc(),"Изменился исходный ресурс "+name);
++                need(e.getSize()==old.getSize() && e.getCrc()==old.getCrc(),"Изменился исходный ресурс «"+name+"»");
++                if(resource(name))need(e.getMethod()==old.getMethod(),"Изменился способ сжатия «"+name+"»");
+                 keep++;
+             }
+             try(var in=out.getInputStream(out.getEntry("classes58.dex"))){
+@@ -166,11 +265,13 @@
+     public static void main(String[] args)throws Exception{
+         try{
+             String mode=args.length==0?"all":args[0];
+-            need(Set.of("prepare","build","sign","verify","all").contains(mode),"Режимы — prepare, build, sign, verify, all.");
++            need(Set.of("prepare","build","repair","sign","verify","all").contains(mode),"Режимы — prepare, build, repair, sign, verify, all.");
+             if(mode.equals("prepare")||mode.equals("all"))prepare();
+             if(mode.equals("build")||mode.equals("all"))build();
++            if(mode.equals("repair"))repairUnsigned();
+             if(mode.equals("sign")||mode.equals("all")){
+                 need(Files.isRegularFile(UNSIGNED)&&!Files.exists(RESULT),"Нет unsigned.apk или уже есть dotsy_mod.apk.");
++                if(mode.equals("sign"))repairUnsigned();
+                 char[] pw=password();need(pw!=null,"Подпись отменена. Для продолжения используйте sign.");
+                 try{Signing.sign(pw);}finally{Arrays.fill(pw,'\0');}
+             }

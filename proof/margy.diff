@@ -1,0 +1,931 @@
+--- a/smali_classes58/cat/narezany/margyt/SettingsRow.smali
++++ b/smali_classes58/cat/narezany/margyt/SettingsRow.smali
+@@ -1023,7 +1023,7 @@
+     invoke-virtual {v3, v5}, Landroid/widget/ImageView;->setClipToOutline(Z)V
+ 
+     .line 359
+-    const-string v4, "MargyT"
++    const-string v4, "Dotsy Mod"
+ 
+     invoke-virtual {v3, v4}, Landroid/widget/ImageView;->setContentDescription(Ljava/lang/CharSequence;)V
+ 
+@@ -1268,12 +1268,14 @@
+ 
+ .method public onActivityDestroyed(Landroid/app/Activity;)V
+     .locals 0
++    invoke-static {p1}, Ldev/dotsy/mod/Entry;->destroy(Landroid/app/Activity;)V
+ 
+     return-void
+ .end method
+ 
+ .method public onActivityPaused(Landroid/app/Activity;)V
+     .locals 0
++    invoke-static {p1}, Ldev/dotsy/mod/Entry;->pause(Landroid/app/Activity;)V
+ 
+     .line 182
+     invoke-static {p1}, Lcat/narezany/margyt/Plugins;->onActivityPaused(Landroid/app/Activity;)V
+@@ -1292,6 +1294,7 @@
+ 
+ .method public onActivityResumed(Landroid/app/Activity;)V
+     .locals 6
++    invoke-static {p1}, Ldev/dotsy/mod/Entry;->resume(Landroid/app/Activity;)V
+ 
+     .line 55
+     invoke-static {}, Lcat/narezany/margyt/Probe;->start()J
+--- a/smali_classes58/cat/narezany/margyt/Skin.smali
++++ b/smali_classes58/cat/narezany/margyt/Skin.smali
+@@ -365,6 +365,37 @@
+ 
+ .method static forSettings(Landroid/content/Context;)Lcat/narezany/margyt/Skin;
+     .locals 10
++    invoke-static {p0}, Ldev/dotsy/mod/Entry;->init(Landroid/content/Context;)V
++
++    invoke-static {}, Ldev/dotsy/mod/Entry;->active()Z
++    move-result v0
++    if-eqz v0, :dotsy_original
++    invoke-static {p0}, Ldev/dotsy/mod/Grid;->dark(Landroid/content/Context;)Z
++    move-result v0
++    if-eqz v0, :dotsy_light
++    const v1, 0xff000000
++    const v2, 0xff141414
++    const/4 v3, -0x1
++    goto :dotsy_make
++    :dotsy_light
++    const/4 v1, -0x1
++    const v2, 0xfff0f0f0
++    const v3, 0xff000000
++    :dotsy_make
++    new-instance v0, Lcat/narezany/margyt/Skin;
++    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
++    move-result-object v4
++    invoke-virtual {v4}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
++    move-result-object v4
++    iget v4, v4, Landroid/util/DisplayMetrics;->density:F
++    const/high16 v5, 0x41800000
++    mul-float/2addr v4, v5
++    float-to-int v4, v4
++    const/4 v5, 0x0
++    const/4 v6, 0x0
++    invoke-direct/range {v0 .. v6}, Lcat/narezany/margyt/Skin;-><init>(IIIIIZ)V
++    return-object v0
++    :dotsy_original
+ 
+     .line 91
+     invoke-static {p0}, Lcat/narezany/margyt/Skin;->remembered(Landroid/content/Context;)Lcat/narezany/margyt/Skin;
+--- a/smali_classes58/cat/narezany/margyt/Design.smali
++++ b/smali_classes58/cat/narezany/margyt/Design.smali
+@@ -883,7 +883,18 @@
+ .end method
+ 
+ .method static m3Error(Z)I
+-    .locals 0
++    .locals 1
++
++    invoke-static {}, Ldev/dotsy/mod/Entry;->active()Z
++    move-result v0
++    if-eqz v0, :dotsy_original
++    if-eqz p0, :dotsy_white
++    const v0, 0xffd71921
++    return v0
++    :dotsy_white
++    const v0, 0xffd71921
++    return v0
++    :dotsy_original
+ 
+     if-eqz p0, :cond_0
+ 
+@@ -920,7 +931,18 @@
+ .end method
+ 
+ .method static m3OnError(Z)I
+-    .locals 0
++    .locals 1
++
++    invoke-static {}, Ldev/dotsy/mod/Entry;->active()Z
++    move-result v0
++    if-eqz v0, :dotsy_original
++    if-eqz p0, :dotsy_white
++    const v0, 0xffffffff
++    return v0
++    :dotsy_white
++    const v0, 0xffffffff
++    return v0
++    :dotsy_original
+ 
+     if-eqz p0, :cond_0
+ 
+@@ -974,6 +996,17 @@
+ .method static m3OnPrimary(Z)I
+     .locals 7
+ 
++    invoke-static {}, Ldev/dotsy/mod/Entry;->active()Z
++    move-result v0
++    if-eqz v0, :dotsy_original
++    if-eqz p0, :dotsy_white
++    const v0, 0xff000000
++    return v0
++    :dotsy_white
++    const v0, 0xffffffff
++    return v0
++    :dotsy_original
++
+     if-eqz p0, :cond_0
+ 
+     .line 224
+@@ -1003,6 +1036,17 @@
+ .method static m3OnPrimaryContainer(Z)I
+     .locals 7
+ 
++    invoke-static {}, Ldev/dotsy/mod/Entry;->active()Z
++    move-result v0
++    if-eqz v0, :dotsy_original
++    if-eqz p0, :dotsy_white
++    const v0, 0xffffffff
++    return v0
++    :dotsy_white
++    const v0, 0xff000000
++    return v0
++    :dotsy_original
++
+     .line 232
+     invoke-static {}, Lcat/narezany/margyt/Design;->m3Seed()I
+ 
+@@ -1049,6 +1093,17 @@
+ .method static m3OnSurface(Z)I
+     .locals 7
+ 
++    invoke-static {}, Ldev/dotsy/mod/Entry;->active()Z
++    move-result v0
++    if-eqz v0, :dotsy_original
++    if-eqz p0, :dotsy_white
++    const v0, 0xffffffff
++    return v0
++    :dotsy_white
++    const v0, 0xff000000
++    return v0
++    :dotsy_original
++
+     .line 248
+     invoke-static {}, Lcat/narezany/margyt/Design;->m3Seed()I
+ 
+@@ -1093,6 +1148,17 @@
+ .method static m3OnSurfaceVariant(Z)I
+     .locals 7
+ 
++    invoke-static {}, Ldev/dotsy/mod/Entry;->active()Z
++    move-result v0
++    if-eqz v0, :dotsy_original
++    if-eqz p0, :dotsy_white
++    const v0, 0xffbfbfbf
++    return v0
++    :dotsy_white
++    const v0, 0xff3f3f3f
++    return v0
++    :dotsy_original
++
+     .line 252
+     invoke-static {}, Lcat/narezany/margyt/Design;->m3Seed()I
+ 
+@@ -1137,6 +1203,17 @@
+ .method static m3OnTonalContainer(Z)I
+     .locals 7
+ 
++    invoke-static {}, Ldev/dotsy/mod/Entry;->active()Z
++    move-result v0
++    if-eqz v0, :dotsy_original
++    if-eqz p0, :dotsy_white
++    const v0, 0xffffffff
++    return v0
++    :dotsy_white
++    const v0, 0xff000000
++    return v0
++    :dotsy_original
++
+     .line 240
+     invoke-static {}, Lcat/narezany/margyt/Design;->m3Seed()I
+ 
+@@ -1183,6 +1260,17 @@
+ .method static m3Outline(Z)I
+     .locals 7
+ 
++    invoke-static {}, Ldev/dotsy/mod/Entry;->active()Z
++    move-result v0
++    if-eqz v0, :dotsy_original
++    if-eqz p0, :dotsy_white
++    const v0, 0xff8e8e8e
++    return v0
++    :dotsy_white
++    const v0, 0xff6e6e6e
++    return v0
++    :dotsy_original
++
+     .line 256
+     invoke-static {}, Lcat/narezany/margyt/Design;->m3Seed()I
+ 
+@@ -1212,6 +1300,17 @@
+ .method static m3OutlineVariant(Z)I
+     .locals 7
+ 
++    invoke-static {}, Ldev/dotsy/mod/Entry;->active()Z
++    move-result v0
++    if-eqz v0, :dotsy_original
++    if-eqz p0, :dotsy_white
++    const v0, 0xff3e3e3e
++    return v0
++    :dotsy_white
++    const v0, 0xffcacaca
++    return v0
++    :dotsy_original
++
+     .line 260
+     invoke-static {}, Lcat/narezany/margyt/Design;->m3Seed()I
+ 
+@@ -1256,6 +1355,17 @@
+ .method static m3Primary(Z)I
+     .locals 7
+ 
++    invoke-static {}, Ldev/dotsy/mod/Entry;->active()Z
++    move-result v0
++    if-eqz v0, :dotsy_original
++    if-eqz p0, :dotsy_white
++    const v0, 0xffffffff
++    return v0
++    :dotsy_white
++    const v0, 0xff000000
++    return v0
++    :dotsy_original
++
+     .line 220
+     invoke-static {}, Lcat/narezany/margyt/Design;->m3Seed()I
+ 
+@@ -1287,6 +1397,17 @@
+ .method static m3PrimaryContainer(Z)I
+     .locals 7
+ 
++    invoke-static {}, Ldev/dotsy/mod/Entry;->active()Z
++    move-result v0
++    if-eqz v0, :dotsy_original
++    if-eqz p0, :dotsy_white
++    const v0, 0xff2c2c2c
++    return v0
++    :dotsy_white
++    const v0, 0xffe2e2e2
++    return v0
++    :dotsy_original
++
+     .line 228
+     invoke-static {}, Lcat/narezany/margyt/Design;->m3Seed()I
+ 
+@@ -1350,6 +1471,17 @@
+ .method static m3Surface(Z)I
+     .locals 7
+ 
++    invoke-static {}, Ldev/dotsy/mod/Entry;->active()Z
++    move-result v0
++    if-eqz v0, :dotsy_original
++    if-eqz p0, :dotsy_white
++    const v0, 0xff000000
++    return v0
++    :dotsy_white
++    const v0, 0xffffffff
++    return v0
++    :dotsy_original
++
+     .line 200
+     invoke-static {}, Lcat/narezany/margyt/Design;->m3Seed()I
+ 
+@@ -1381,6 +1513,17 @@
+ .method static m3SurfaceContainer(Z)I
+     .locals 7
+ 
++    invoke-static {}, Ldev/dotsy/mod/Entry;->active()Z
++    move-result v0
++    if-eqz v0, :dotsy_original
++    if-eqz p0, :dotsy_white
++    const v0, 0xff141414
++    return v0
++    :dotsy_white
++    const v0, 0xfff0f0f0
++    return v0
++    :dotsy_original
++
+     .line 208
+     invoke-static {}, Lcat/narezany/margyt/Design;->m3Seed()I
+ 
+@@ -1427,6 +1570,17 @@
+ .method static m3SurfaceHigh(Z)I
+     .locals 7
+ 
++    invoke-static {}, Ldev/dotsy/mod/Entry;->active()Z
++    move-result v0
++    if-eqz v0, :dotsy_original
++    if-eqz p0, :dotsy_white
++    const v0, 0xff202020
++    return v0
++    :dotsy_white
++    const v0, 0xffe4e4e4
++    return v0
++    :dotsy_original
++
+     .line 212
+     invoke-static {}, Lcat/narezany/margyt/Design;->m3Seed()I
+ 
+@@ -1473,6 +1627,17 @@
+ .method static m3SurfaceHighest(Z)I
+     .locals 7
+ 
++    invoke-static {}, Ldev/dotsy/mod/Entry;->active()Z
++    move-result v0
++    if-eqz v0, :dotsy_original
++    if-eqz p0, :dotsy_white
++    const v0, 0xff2f2f2f
++    return v0
++    :dotsy_white
++    const v0, 0xffdcdcdc
++    return v0
++    :dotsy_original
++
+     .line 216
+     invoke-static {}, Lcat/narezany/margyt/Design;->m3Seed()I
+ 
+@@ -1519,6 +1684,17 @@
+ .method static m3SurfaceLow(Z)I
+     .locals 7
+ 
++    invoke-static {}, Ldev/dotsy/mod/Entry;->active()Z
++    move-result v0
++    if-eqz v0, :dotsy_original
++    if-eqz p0, :dotsy_white
++    const v0, 0xff0c0c0c
++    return v0
++    :dotsy_white
++    const v0, 0xfff7f7f7
++    return v0
++    :dotsy_original
++
+     .line 204
+     invoke-static {}, Lcat/narezany/margyt/Design;->m3Seed()I
+ 
+@@ -1550,6 +1726,17 @@
+ .method static m3TertiaryContainer(Z)I
+     .locals 7
+ 
++    invoke-static {}, Ldev/dotsy/mod/Entry;->active()Z
++    move-result v0
++    if-eqz v0, :dotsy_original
++    if-eqz p0, :dotsy_white
++    const v0, 0xff2a2a2a
++    return v0
++    :dotsy_white
++    const v0, 0xffe0e0e0
++    return v0
++    :dotsy_original
++
+     .line 244
+     invoke-static {}, Lcat/narezany/margyt/Design;->m3Seed()I
+ 
+@@ -1593,6 +1780,17 @@
+ 
+ .method static m3TonalContainer(Z)I
+     .locals 7
++
++    invoke-static {}, Ldev/dotsy/mod/Entry;->active()Z
++    move-result v0
++    if-eqz v0, :dotsy_original
++    if-eqz p0, :dotsy_white
++    const v0, 0xff282828
++    return v0
++    :dotsy_white
++    const v0, 0xffe0e0e0
++    return v0
++    :dotsy_original
+ 
+     .line 236
+     invoke-static {}, Lcat/narezany/margyt/Design;->m3Seed()I
+--- a/smali_classes58/cat/narezany/margyt/M3Switch.smali
++++ b/smali_classes58/cat/narezany/margyt/M3Switch.smali
+@@ -1372,6 +1372,18 @@
+ .method protected onDraw(Landroid/graphics/Canvas;)V
+     .locals 16
+ 
++    invoke-static {}, Ldev/dotsy/mod/Entry;->active()Z
++    move-result v0
++    if-eqz v0, :dotsy_original
++    move-object/from16 v0, p0
++    move-object/from16 v1, p1
++    iget-object v2, v0, Lcat/narezany/margyt/M3Switch;->paint:Landroid/graphics/Paint;
++    iget v3, v0, Lcat/narezany/margyt/M3Switch;->position:F
++    iget v4, v0, Lcat/narezany/margyt/M3Switch;->surface:I
++    invoke-static {v0, v1, v2, v3, v4}, Ldev/dotsy/mod/Grid;->toggle(Landroid/view/View;Landroid/graphics/Canvas;Landroid/graphics/Paint;FI)V
++    return-void
++    :dotsy_original
++
+     move-object/from16 v0, p0
+ 
+     move-object/from16 v1, p1
+--- a/smali_classes58/cat/narezany/margyt/SettingsGlyph.smali
++++ b/smali_classes58/cat/narezany/margyt/SettingsGlyph.smali
+@@ -1331,7 +1331,7 @@
+ 
+     iget-object v2, p0, Lcat/narezany/margyt/SettingsGlyph;->ink:Landroid/graphics/Paint;
+ 
+-    invoke-virtual {p1, v1, v2}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
++    invoke-static {p1, v1, v2}, Ldev/dotsy/mod/Grid;->glyph(Landroid/graphics/Canvas;Landroid/graphics/Path;Landroid/graphics/Paint;)V
+ 
+     invoke-virtual {p1, v0}, Landroid/graphics/Canvas;->restoreToCount(I)V
+ 
+--- a/smali_classes58/cat/narezany/margyt/M3Type.smali
++++ b/smali_classes58/cat/narezany/margyt/M3Type.smali
+@@ -378,6 +378,7 @@
+     move-result-object p1
+ 
+     invoke-virtual {p0, p1}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
++    invoke-static {p0}, Ldev/dotsy/mod/Grid;->font(Landroid/widget/TextView;)V
+ 
+     .line 56
+     invoke-virtual {p0}, Landroid/widget/TextView;->getResources()Landroid/content/res/Resources;
+--- a/smali_classes58/cat/narezany/margyt/SettingsActivity.smali
++++ b/smali_classes58/cat/narezany/margyt/SettingsActivity.smali
+@@ -4072,7 +4072,7 @@
+     .line 7788
+     iget-object v0, p0, Lcat/narezany/margyt/SettingsActivity;->skin:Lcat/narezany/margyt/Skin;
+ 
+-    const-string v1, "MargyT 2.5.2"
++    const-string v1, "Dotsy Mod 1.0"
+ 
+     invoke-static {p0, v0, v1}, Lcat/narezany/margyt/Panel;->with(Landroid/content/Context;Lcat/narezany/margyt/Skin;Ljava/lang/String;)Lcat/narezany/margyt/Panel;
+ 
+@@ -4227,6 +4227,15 @@
+ 
+ .method private accentInk()I
+     .locals 3
++
++    invoke-static {}, Ldev/dotsy/mod/Entry;->active()Z
++    move-result v0
++    if-eqz v0, :dotsy_original
++    iget-object v0, p0, Lcat/narezany/margyt/SettingsActivity;->skin:Lcat/narezany/margyt/Skin;
++    if-eqz v0, :dotsy_original
++    iget v0, v0, Lcat/narezany/margyt/Skin;->text:I
++    return v0
++    :dotsy_original
+ 
+     .line 8953
+     iget-object v0, p0, Lcat/narezany/margyt/SettingsActivity;->skin:Lcat/narezany/margyt/Skin;
+@@ -4272,6 +4281,15 @@
+ .method private accentTonal()I
+     .locals 3
+ 
++    invoke-static {}, Ldev/dotsy/mod/Entry;->active()Z
++    move-result v0
++    if-eqz v0, :dotsy_original
++    iget-object v0, p0, Lcat/narezany/margyt/SettingsActivity;->skin:Lcat/narezany/margyt/Skin;
++    if-eqz v0, :dotsy_original
++    iget v0, v0, Lcat/narezany/margyt/Skin;->card:I
++    return v0
++    :dotsy_original
++
+     .line 8964
+     iget-object v0, p0, Lcat/narezany/margyt/SettingsActivity;->skin:Lcat/narezany/margyt/Skin;
+ 
+@@ -6390,6 +6408,7 @@
+     iget v0, v0, Lcat/narezany/margyt/Skin;->page:I
+ 
+     invoke-static {p0, p1, v0}, Lcat/narezany/margyt/Design;->page(Landroid/app/Activity;Landroid/view/View;I)V
++    invoke-static {p1}, Ldev/dotsy/mod/Grid;->background(Landroid/view/View;)V
+ 
+     .line 8849
+     invoke-direct {p0}, Lcat/narezany/margyt/SettingsActivity;->rebuild()V
+@@ -16204,7 +16223,7 @@
+     invoke-direct {v2, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+ 
+     .line 6951
+-    const-string v3, "MargyT"
++    const-string v3, "Dotsy Mod"
+ 
+     invoke-virtual {v2, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+ 
+@@ -19791,7 +19810,7 @@
+     :try_start_0
+     new-instance v0, Ljava/lang/StringBuilder;
+ 
+-    const-string v1, "MargyT\n"
++    const-string v1, "Dotsy Mod\n"
+ 
+     invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+ 
+@@ -19854,7 +19873,7 @@
+     check-cast v1, Landroid/content/ClipboardManager;
+ 
+     .line 5700
+-    const-string v2, "MargyT"
++    const-string v2, "Dotsy Mod"
+ 
+     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+ 
+@@ -26110,7 +26129,7 @@
+ 
+     :cond_2
+     :goto_0
+-    const-string v11, "MargyT"
++    const-string v11, "Dotsy Mod"
+ 
+     .line 2023
+     :goto_1
+@@ -28278,7 +28297,7 @@
+     invoke-direct {v1, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+ 
+     .line 7803
+-    const-string v4, "MargyT"
++    const-string v4, "Dotsy Mod"
+ 
+     invoke-virtual {v1, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+ 
+@@ -28563,7 +28582,7 @@
+     invoke-direct {v1, v0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+ 
+     .line 7852
+-    const-string v6, "MargyT"
++    const-string v6, "Dotsy Mod"
+ 
+     invoke-virtual {v1, v6}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+ 
+@@ -28894,7 +28913,7 @@
+     move-result-object v5
+ 
+     .line 7895
+-    const-string v6, "MargyT 2.5.2"
++    const-string v6, "Dotsy Mod 1.0"
+ 
+     invoke-direct {v0, v6}, Lcat/narezany/margyt/SettingsActivity;->label(Ljava/lang/String;)Landroid/widget/TextView;
+ 
+@@ -28907,7 +28926,7 @@
+     invoke-virtual {v5, v6, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+ 
+     .line 7897
+-    const-string v6, "re\u00b3MargyT"
++    const-string v6, "Dotsy Mod / re\u00b3MargyT"
+ 
+     invoke-direct {v0, v6}, Lcat/narezany/margyt/SettingsActivity;->detail(Ljava/lang/String;)Landroid/widget/TextView;
+ 
+@@ -30754,7 +30773,7 @@
+     packed-switch p1, :pswitch_data_0
+ 
+     .line 6241
+-    const-string p1, "MargyT"
++    const-string p1, "Dotsy Mod"
+ 
+     return-object p1
+ 
+@@ -32733,7 +32752,7 @@
+     invoke-direct {v1, v10}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+ 
+     .line 6794
+-    const-string v2, "MargyT"
++    const-string v2, "Dotsy Mod"
+ 
+     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+ 
+@@ -34593,6 +34612,15 @@
+ 
+ .method private iconInk()I
+     .locals 1
++
++    invoke-static {}, Ldev/dotsy/mod/Entry;->active()Z
++    move-result v0
++    if-eqz v0, :dotsy_original
++    iget-object v0, p0, Lcat/narezany/margyt/SettingsActivity;->skin:Lcat/narezany/margyt/Skin;
++    if-eqz v0, :dotsy_original
++    iget v0, v0, Lcat/narezany/margyt/Skin;->text:I
++    return v0
++    :dotsy_original
+ 
+     .line 8959
+     invoke-direct {p0}, Lcat/narezany/margyt/SettingsActivity;->accentInk()I
+@@ -48175,6 +48203,15 @@
+ .method private md3Pastel(I)I
+     .locals 9
+ 
++    invoke-static {}, Ldev/dotsy/mod/Entry;->active()Z
++    move-result v0
++    if-eqz v0, :dotsy_original
++    iget-object v0, p0, Lcat/narezany/margyt/SettingsActivity;->skin:Lcat/narezany/margyt/Skin;
++    if-eqz v0, :dotsy_original
++    iget v0, v0, Lcat/narezany/margyt/Skin;->card:I
++    return v0
++    :dotsy_original
++
+     .line 6618
+     iget-object v0, p0, Lcat/narezany/margyt/SettingsActivity;->skin:Lcat/narezany/margyt/Skin;
+ 
+@@ -48601,6 +48638,15 @@
+ .method private md3TileBg(I)I
+     .locals 2
+ 
++    invoke-static {}, Ldev/dotsy/mod/Entry;->active()Z
++    move-result v0
++    if-eqz v0, :dotsy_original
++    iget-object v0, p0, Lcat/narezany/margyt/SettingsActivity;->skin:Lcat/narezany/margyt/Skin;
++    if-eqz v0, :dotsy_original
++    iget v0, v0, Lcat/narezany/margyt/Skin;->card:I
++    return v0
++    :dotsy_original
++
+     .line 6624
+     iget-object v0, p0, Lcat/narezany/margyt/SettingsActivity;->skin:Lcat/narezany/margyt/Skin;
+ 
+@@ -48627,6 +48673,15 @@
+ 
+ .method private md3TileInk(I)I
+     .locals 3
++
++    invoke-static {}, Ldev/dotsy/mod/Entry;->active()Z
++    move-result v0
++    if-eqz v0, :dotsy_original
++    iget-object v0, p0, Lcat/narezany/margyt/SettingsActivity;->skin:Lcat/narezany/margyt/Skin;
++    if-eqz v0, :dotsy_original
++    iget v0, v0, Lcat/narezany/margyt/Skin;->text:I
++    return v0
++    :dotsy_original
+ 
+     .line 6628
+     invoke-static {p1}, Landroid/graphics/Color;->red(I)I
+@@ -50058,6 +50113,15 @@
+ .method private onAccent()I
+     .locals 3
+ 
++    invoke-static {}, Ldev/dotsy/mod/Entry;->active()Z
++    move-result v0
++    if-eqz v0, :dotsy_original
++    iget-object v0, p0, Lcat/narezany/margyt/SettingsActivity;->skin:Lcat/narezany/margyt/Skin;
++    if-eqz v0, :dotsy_original
++    iget v0, v0, Lcat/narezany/margyt/Skin;->page:I
++    return v0
++    :dotsy_original
++
+     .line 9129
+     invoke-static {}, Lcat/narezany/margyt/Accent;->colour()I
+ 
+@@ -50844,7 +50908,7 @@
+     .line 6509
+     :cond_2
+     :goto_0
+-    const-string v0, "MargyT"
++    const-string v0, "Dotsy Mod"
+ 
+     return-object v0
+ .end method
+@@ -52263,6 +52327,14 @@
+ .method private plate(IF)Landroid/graphics/drawable/Drawable;
+     .locals 4
+ 
++    invoke-static {}, Ldev/dotsy/mod/Entry;->active()Z
++    move-result v0
++    if-eqz v0, :dotsy_original
++    invoke-static {p1}, Ldev/dotsy/mod/Grid;->plate(I)Landroid/graphics/drawable/Drawable;
++    move-result-object v0
++    return-object v0
++    :dotsy_original
++
+     .line 6470
+     invoke-static {}, Lcat/narezany/margyt/Design;->glass()Z
+ 
+@@ -52376,6 +52448,14 @@
+ .method private plateCorners(I[F)Landroid/graphics/drawable/Drawable;
+     .locals 2
+ 
++    invoke-static {}, Ldev/dotsy/mod/Entry;->active()Z
++    move-result v0
++    if-eqz v0, :dotsy_original
++    invoke-static {p1}, Ldev/dotsy/mod/Grid;->plate(I)Landroid/graphics/drawable/Drawable;
++    move-result-object v0
++    return-object v0
++    :dotsy_original
++
+     .line 7681
+     new-instance v0, Lcat/narezany/margyt/Design$FixedGradient;
+ 
+@@ -52418,6 +52498,14 @@
+ 
+ .method private plateSolid(IF)Landroid/graphics/drawable/Drawable;
+     .locals 2
++
++    invoke-static {}, Ldev/dotsy/mod/Entry;->active()Z
++    move-result v0
++    if-eqz v0, :dotsy_original
++    invoke-static {p1}, Ldev/dotsy/mod/Grid;->plate(I)Landroid/graphics/drawable/Drawable;
++    move-result-object v0
++    return-object v0
++    :dotsy_original
+ 
+     .line 7270
+     new-instance v0, Lcat/narezany/margyt/Design$FixedGradient;
+@@ -55579,6 +55667,8 @@
+ 
+     .line 776
+     invoke-direct {p0}, Lcat/narezany/margyt/SettingsActivity;->glassHome()V
++    iget-object v0, p0, Lcat/narezany/margyt/SettingsActivity;->column:Landroid/widget/LinearLayout;
++    invoke-static {p0, v0}, Ldev/dotsy/mod/Entry;->row(Landroid/app/Activity;Landroid/widget/LinearLayout;)V
+ 
+     .line 777
+     invoke-direct {p0}, Lcat/narezany/margyt/SettingsActivity;->showRestartBar()V
+@@ -55617,6 +55707,8 @@
+ 
+     .line 782
+     invoke-direct {p0}, Lcat/narezany/margyt/SettingsActivity;->homePage()V
++    iget-object v0, p0, Lcat/narezany/margyt/SettingsActivity;->column:Landroid/widget/LinearLayout;
++    invoke-static {p0, v0}, Ldev/dotsy/mod/Entry;->row(Landroid/app/Activity;Landroid/widget/LinearLayout;)V
+ 
+     .line 783
+     invoke-direct {p0}, Lcat/narezany/margyt/SettingsActivity;->showRestartBar()V
+@@ -55919,7 +56011,7 @@
+ 
+     if-nez v5, :cond_13
+ 
+-    const-string v5, "MargyT"
++    const-string v5, "Dotsy Mod"
+ 
+     goto :goto_3
+ 
+@@ -67498,6 +67590,15 @@
+ .method private surface()I
+     .locals 1
+ 
++    invoke-static {}, Ldev/dotsy/mod/Entry;->active()Z
++    move-result v0
++    if-eqz v0, :dotsy_original
++    iget-object v0, p0, Lcat/narezany/margyt/SettingsActivity;->skin:Lcat/narezany/margyt/Skin;
++    if-eqz v0, :dotsy_original
++    iget v0, v0, Lcat/narezany/margyt/Skin;->card:I
++    return v0
++    :dotsy_original
++
+     .line 6465
+     invoke-static {}, Lcat/narezany/margyt/Design;->glass()Z
+ 
+@@ -69284,6 +69385,13 @@
+ .method private tileRadius()I
+     .locals 1
+ 
++    invoke-static {}, Ldev/dotsy/mod/Entry;->active()Z
++    move-result v0
++    if-eqz v0, :dotsy_original
++    const/4 v0, 0x0
++    return v0
++    :dotsy_original
++
+     .line 6461
+     invoke-static {}, Lcat/narezany/margyt/Design;->fluent()Z
+ 
+@@ -69607,7 +69715,7 @@
+     .line 5819
+     new-instance v1, Landroid/text/SpannableStringBuilder;
+ 
+-    const-string v5, "MargyT  \u203a  "
++    const-string v5, "Dotsy Mod  \u203a  "
+ 
+     invoke-direct {v1, v5}, Landroid/text/SpannableStringBuilder;-><init>(Ljava/lang/CharSequence;)V
+ 
+@@ -70290,7 +70398,7 @@
+     invoke-direct {v11, v0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+ 
+     .line 6320
+-    const-string v13, "MargyT 2.5.2"
++    const-string v13, "Dotsy Mod 1.0"
+ 
+     invoke-virtual {v11, v13}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+ 
+@@ -70324,7 +70432,7 @@
+     invoke-direct {v10, v0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+ 
+     .line 6327
+-    const-string v11, "re\u00b3MargyT"
++    const-string v11, "Dotsy Mod / re\u00b3MargyT"
+ 
+     invoke-virtual {v10, v11}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+ 
+@@ -71353,7 +71461,7 @@
+ 
+     invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+ 
+-    const-string v3, "re\u00b3MargyT (2.5.2)"
++    const-string v3, "Dotsy Mod 1.0 / re\u00b3MargyT 2.5.2"
+ 
+     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ 
+@@ -72032,6 +72140,7 @@
+     iget v1, v1, Lcat/narezany/margyt/Skin;->page:I
+ 
+     invoke-static {p0, p1, v1}, Lcat/narezany/margyt/Design;->page(Landroid/app/Activity;Landroid/view/View;I)V
++    invoke-static {p1}, Ldev/dotsy/mod/Grid;->background(Landroid/view/View;)V
+ 
+     .line 261
+     invoke-virtual {p0}, Lcat/narezany/margyt/SettingsActivity;->getIntent()Landroid/content/Intent;
+--- a/smali_classes58/cat/narezany/margyt/Text.smali
++++ b/smali_classes58/cat/narezany/margyt/Text.smali
+@@ -2074,11 +2074,11 @@
+     sput-object v0, Lcat/narezany/margyt/Text;->FRAME_QUALITY:Ljava/lang/String;
+ 
+     .line 74
+-    const-string v0, "\u0423\u0442\u0440\u0438\u043c\u0443\u0439\u0442\u0435 \u00ab\u041d\u0430\u0434\u0456\u0441\u043b\u0430\u0442\u0438\u00bb \u043d\u0430 \u0432\u0456\u0434\u0435\u043e, \u0449\u043e\u0431 \u0432\u0456\u0434\u043a\u0440\u0438\u0442\u0438 \u0434\u0456\u0457 MargyT."
+-
+-    const-string v6, "Hold Share on a video to open MargyT actions."
+-
+-    const-string v7, "\u0423\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0439\u0442\u0435 \u00ab\u041e\u0442\u043f\u0440\u0430\u0432\u0438\u0442\u044c\u00bb \u043d\u0430 \u0432\u0438\u0434\u0435\u043e, \u0447\u0442\u043e\u0431\u044b \u043e\u0442\u043a\u0440\u044b\u0442\u044c \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u044f MargyT."
++    const-string v0, "\u0423\u0442\u0440\u0438\u043c\u0443\u0439\u0442\u0435 \u00ab\u041d\u0430\u0434\u0456\u0441\u043b\u0430\u0442\u0438\u00bb \u043d\u0430 \u0432\u0456\u0434\u0435\u043e, \u0449\u043e\u0431 \u0432\u0456\u0434\u043a\u0440\u0438\u0442\u0438 \u0434\u0456\u0457 Dotsy Mod."
++
++    const-string v6, "Hold Share on a video to open Dotsy Mod actions."
++
++    const-string v7, "\u0423\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0439\u0442\u0435 \u00ab\u041e\u0442\u043f\u0440\u0430\u0432\u0438\u0442\u044c\u00bb \u043d\u0430 \u0432\u0438\u0434\u0435\u043e, \u0447\u0442\u043e\u0431\u044b \u043e\u0442\u043a\u0440\u044b\u0442\u044c \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u044f Dotsy Mod."
+ 
+     invoke-static {v7, v0, v6}, Lcat/narezany/margyt/Text;->pick(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+ 
+@@ -2269,11 +2269,11 @@
+     sput-object v0, Lcat/narezany/margyt/Text;->HIDDEN_NEXT_PAGE:Ljava/lang/String;
+ 
+     .line 90
+-    const-string v0, "\u041d\u0430\u043b\u0430\u0448\u0442\u0443\u0432\u0430\u043d\u043d\u044f MargyT"
+-
+-    const-string v6, "MargyT settings"
+-
+-    const-string v7, "\u041d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438 MargyT"
++    const-string v0, "\u041d\u0430\u043b\u0430\u0448\u0442\u0443\u0432\u0430\u043d\u043d\u044f Dotsy Mod"
++
++    const-string v6, "Dotsy Mod settings"
++
++    const-string v7, "\u041d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438 Dotsy Mod"
+ 
+     invoke-static {v7, v0, v6}, Lcat/narezany/margyt/Text;->pick(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+ 
+@@ -5233,11 +5233,11 @@
+     sput-object v9, Lcat/narezany/margyt/Text;->LAG_NOTE:Ljava/lang/String;
+ 
+     .line 663
+-    const-string v9, "\u0414\u043e\u0434\u0430\u0442\u043e\u043a MargyT \u043d\u0435 \u0432\u0456\u0434\u043f\u043e\u0432\u0456\u0434\u0430\u0454"
+-
+-    const-string v12, "MargyT isn\'t responding"
+-
+-    const-string v13, "\u041f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u0435 MargyT \u043d\u0435 \u043e\u0442\u0432\u0435\u0447\u0430\u0435\u0442"
++    const-string v9, "\u0414\u043e\u0434\u0430\u0442\u043e\u043a Dotsy Mod \u043d\u0435 \u0432\u0456\u0434\u043f\u043e\u0432\u0456\u0434\u0430\u0454"
++
++    const-string v12, "Dotsy Mod isn\'t responding"
++
++    const-string v13, "\u041f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u0435 Dotsy Mod \u043d\u0435 \u043e\u0442\u0432\u0435\u0447\u0430\u0435\u0442"
+ 
+     invoke-static {v13, v9, v12}, Lcat/narezany/margyt/Text;->pick(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+ 
+@@ -9621,12 +9621,12 @@
+     sput-object v0, Lcat/narezany/margyt/Text;->TUTORIAL_SKIP:Ljava/lang/String;
+ 
+     .line 1444
+-    const-string v0, "\u041b\u0430\u0441\u043a\u0430\u0432\u043e \u043f\u0440\u043e\u0441\u0438\u043c\u043e \u0432 MargyT"
+-
+-    const-string v1, "Welcome to MargyT"
++    const-string v0, "\u041b\u0430\u0441\u043a\u0430\u0432\u043e \u043f\u0440\u043e\u0441\u0438\u043c\u043e \u0432 Dotsy Mod"
++
++    const-string v1, "Welcome to Dotsy Mod"
+ 
+     .line 1445
+-    const-string v2, "\u0414\u043e\u0431\u0440\u043e \u043f\u043e\u0436\u0430\u043b\u043e\u0432\u0430\u0442\u044c \u0432 MargyT"
++    const-string v2, "\u0414\u043e\u0431\u0440\u043e \u043f\u043e\u0436\u0430\u043b\u043e\u0432\u0430\u0442\u044c \u0432 Dotsy Mod"
+ 
+     invoke-static {v2, v0, v1}, Lcat/narezany/margyt/Text;->pick(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+ 
+@@ -9705,12 +9705,12 @@
+     sput-object v0, Lcat/narezany/margyt/Text;->TUTORIAL_TITLES:[Ljava/lang/String;
+ 
+     .line 1452
+-    const-string v0, "\u0423\u0441\u0456 \u0444\u0443\u043d\u043a\u0446\u0456\u0457 \u043c\u043e\u0434\u0430 \u0437\u0456\u0431\u0440\u0430\u043d\u043e \u0432 \u043e\u0434\u043d\u043e\u043c\u0443 \u043c\u0456\u0441\u0446\u0456: \u043f\u0440\u043e\u0444\u0456\u043b\u044c \u2192 \u043c\u0435\u043d\u044e \u2192 \u043d\u0430\u043b\u0430\u0448\u0442\u0443\u0432\u0430\u043d\u043d\u044f TikTok \u2192 MargyT. \u0420\u043e\u0437\u0434\u0456\u043b\u0438 \u0432\u0456\u0434\u043a\u0440\u0438\u0432\u0430\u044e\u0442\u044c\u0441\u044f \u0437 \u0433\u043e\u043b\u043e\u0432\u043d\u043e\u0457 \u0441\u0442\u043e\u0440\u0456\u043d\u043a\u0438, \u0430 \u043f\u043e\u0448\u0443\u043a \u0443\u0433\u043e\u0440\u0456 \u0437\u043d\u0430\u0445\u043e\u0434\u0438\u0442\u044c \u0431\u0443\u0434\u044c-\u044f\u043a\u0435 \u043d\u0430\u043b\u0430\u0448\u0442\u0443\u0432\u0430\u043d\u043d\u044f."
+-
+-    const-string v1, "Every feature of the mod lives in one place: profile \u2192 menu \u2192 TikTok settings \u2192 MargyT. Sections open from the main page, and the search at the top finds any setting."
++    const-string v0, "\u0423\u0441\u0456 \u0444\u0443\u043d\u043a\u0446\u0456\u0457 \u043c\u043e\u0434\u0430 \u0437\u0456\u0431\u0440\u0430\u043d\u043e \u0432 \u043e\u0434\u043d\u043e\u043c\u0443 \u043c\u0456\u0441\u0446\u0456: \u043f\u0440\u043e\u0444\u0456\u043b\u044c \u2192 \u043c\u0435\u043d\u044e \u2192 \u043d\u0430\u043b\u0430\u0448\u0442\u0443\u0432\u0430\u043d\u043d\u044f TikTok \u2192 Dotsy Mod. \u0420\u043e\u0437\u0434\u0456\u043b\u0438 \u0432\u0456\u0434\u043a\u0440\u0438\u0432\u0430\u044e\u0442\u044c\u0441\u044f \u0437 \u0433\u043e\u043b\u043e\u0432\u043d\u043e\u0457 \u0441\u0442\u043e\u0440\u0456\u043d\u043a\u0438, \u0430 \u043f\u043e\u0448\u0443\u043a \u0443\u0433\u043e\u0440\u0456 \u0437\u043d\u0430\u0445\u043e\u0434\u0438\u0442\u044c \u0431\u0443\u0434\u044c-\u044f\u043a\u0435 \u043d\u0430\u043b\u0430\u0448\u0442\u0443\u0432\u0430\u043d\u043d\u044f."
++
++    const-string v1, "Every feature of the mod lives in one place: profile \u2192 menu \u2192 TikTok settings \u2192 Dotsy Mod. Sections open from the main page, and the search at the top finds any setting."
+ 
+     .line 1453
+-    const-string v2, "\u0412\u0441\u0435 \u0444\u0443\u043d\u043a\u0446\u0438\u0438 \u043c\u043e\u0434\u0430 \u0441\u043e\u0431\u0440\u0430\u043d\u044b \u0432 \u043e\u0434\u043d\u043e\u043c \u043c\u0435\u0441\u0442\u0435: \u043f\u0440\u043e\u0444\u0438\u043b\u044c \u2192 \u043c\u0435\u043d\u044e \u2192 \u043d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438 TikTok \u2192 MargyT. \u0420\u0430\u0437\u0434\u0435\u043b\u044b \u043e\u0442\u043a\u0440\u044b\u0432\u0430\u044e\u0442\u0441\u044f \u0441 \u0433\u043b\u0430\u0432\u043d\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u044b, \u0430 \u043f\u043e\u0438\u0441\u043a \u0441\u0432\u0435\u0440\u0445\u0443 \u043d\u0430\u0445\u043e\u0434\u0438\u0442 \u043b\u044e\u0431\u0443\u044e \u043d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0443."
++    const-string v2, "\u0412\u0441\u0435 \u0444\u0443\u043d\u043a\u0446\u0438\u0438 \u043c\u043e\u0434\u0430 \u0441\u043e\u0431\u0440\u0430\u043d\u044b \u0432 \u043e\u0434\u043d\u043e\u043c \u043c\u0435\u0441\u0442\u0435: \u043f\u0440\u043e\u0444\u0438\u043b\u044c \u2192 \u043c\u0435\u043d\u044e \u2192 \u043d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438 TikTok \u2192 Dotsy Mod. \u0420\u0430\u0437\u0434\u0435\u043b\u044b \u043e\u0442\u043a\u0440\u044b\u0432\u0430\u044e\u0442\u0441\u044f \u0441 \u0433\u043b\u0430\u0432\u043d\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u044b, \u0430 \u043f\u043e\u0438\u0441\u043a \u0441\u0432\u0435\u0440\u0445\u0443 \u043d\u0430\u0445\u043e\u0434\u0438\u0442 \u043b\u044e\u0431\u0443\u044e \u043d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0443."
+ 
+     invoke-static {v2, v0, v1}, Lcat/narezany/margyt/Text;->pick(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+ 
+--- a/smali_classes58/cat/narezany/margyt/SettingsArt$Loader.smali
++++ b/smali_classes58/cat/narezany/margyt/SettingsArt$Loader.smali
+@@ -397,7 +397,7 @@
+     invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setColor(I)V
+ 
+     .line 945
+-    const-string v1, "MargyT"
++    const-string v1, "Dotsy Mod"
+ 
+     iget-object v2, v0, Lcat/narezany/margyt/SettingsArt$Loader;->text:Landroid/graphics/Paint;
+ 
+--- a/smali_classes58/cat/narezany/margyt/SettingsArt$Chat.smali
++++ b/smali_classes58/cat/narezany/margyt/SettingsArt$Chat.smali
+@@ -855,7 +855,7 @@
+     const/4 v10, 0x0
+ 
+     .line 633
+-    const-string v2, "MargyT"
++    const-string v2, "Dotsy Mod"
+ 
+     move-object/from16 v0, p0
+ 

@@ -1,0 +1,185 @@
+--- a/AndroidManifest.xml
++++ b/AndroidManifest.xml
+@@ -2 +2 @@
+-<manifest xmlns:amazon="http://schemas.amazon.com/apk/res/android" xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="36" android:compileSdkVersionCodename="16" android:installLocation="auto" package="com.zhiliaoapp.musically" platformBuildVersionCode="36" platformBuildVersionName="16">
++<manifest xmlns:amazon="http://schemas.amazon.com/apk/res/android" xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="36" android:compileSdkVersionCodename="16" android:installLocation="auto" package="dev.dotsy.mod" platformBuildVersionCode="36" platformBuildVersionName="16">
+@@ -230,2 +230,2 @@
+-    <permission android:label="@string/e_p" android:name="com.zhiliaoapp.musically.permission.wallpaper" android:protectionLevel="signature"/>
+-    <permission android:name="com.zhiliaoapp.musically.permission.WRITE_OTL_TOKEN" android:protectionLevel="signature"/>
++    <permission android:label="@string/e_p" android:name="dev.dotsy.mod.permission.wallpaper" android:protectionLevel="signature"/>
++    <permission android:name="dev.dotsy.mod.permission.WRITE_OTL_TOKEN" android:protectionLevel="signature"/>
+@@ -256,2 +256,2 @@
+-    <permission android:name="com.zhiliaoapp.musically.permission.PRF_INTERNAL" android:protectionLevel="signature"/>
+-    <uses-permission android:name="com.zhiliaoapp.musically.permission.PRF_INTERNAL"/>
++    <permission android:name="dev.dotsy.mod.permission.PRF_INTERNAL" android:protectionLevel="signature"/>
++    <uses-permission android:name="dev.dotsy.mod.permission.PRF_INTERNAL"/>
+@@ -264 +264 @@
+-    <permission android:label="preinstall_attribution" android:name="com.zhiliaoapp.musically.permission.ATTRIBUTION_INFO" android:protectionLevel="signature"/>
++    <permission android:label="preinstall_attribution" android:name="dev.dotsy.mod.permission.ATTRIBUTION_INFO" android:protectionLevel="signature"/>
+@@ -274,2 +274,2 @@
+-    <permission android:name="com.zhiliaoapp.musically.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" android:protectionLevel="signature"/>
+-    <uses-permission android:name="com.zhiliaoapp.musically.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"/>
++    <permission android:name="dev.dotsy.mod.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" android:protectionLevel="signature"/>
++    <uses-permission android:name="dev.dotsy.mod.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"/>
+@@ -277,2 +277,2 @@
+-    <permission android:name="com.zhiliaoapp.musically.permission.RECEIVE_ADM_MESSAGE" android:protectionLevel="signature"/>
+-    <uses-permission android:name="com.zhiliaoapp.musically.permission.RECEIVE_ADM_MESSAGE"/>
++    <permission android:name="dev.dotsy.mod.permission.RECEIVE_ADM_MESSAGE" android:protectionLevel="signature"/>
++    <uses-permission android:name="dev.dotsy.mod.permission.RECEIVE_ADM_MESSAGE"/>
+@@ -288 +288 @@
+-    <application android:allowBackup="true" android:allowNativeHeapPointerTagging="false" android:alwaysRetainTaskState="true" android:appComponentFactory="com.ss.android.ugc.aweme.app.host.AwemeAppComponentFactory" android:backupAgent="com.ss.android.ugc.aweme.AutoBackupAgent" android:enableOnBackInvokedCallback="false" android:fullBackupContent="@xml/j" android:fullBackupOnly="true" android:hardwareAccelerated="true" android:icon="@mipmap/c" android:label="MargyT" android:largeHeap="true" android:launchMode="singleInstance" android:manageSpaceActivity="com.ss.android.ugc.aweme.setting.page.diskmanager.SystemStorageManageActivity" android:name="com.ss.android.ugc.aweme.app.host.AwemeHostApplication" android:networkSecurityConfig="@xml/w" android:persistent="false" android:requestLegacyExternalStorage="true" android:resizeableActivity="true" android:roundIcon="@mipmap/c" android:supportsRtl="true" android:theme="@style/y0" android:usesCleartextTraffic="true">
++    <application android:allowBackup="true" android:allowNativeHeapPointerTagging="false" android:alwaysRetainTaskState="true" android:appComponentFactory="com.ss.android.ugc.aweme.app.host.AwemeAppComponentFactory" android:backupAgent="com.ss.android.ugc.aweme.AutoBackupAgent" android:enableOnBackInvokedCallback="false" android:fullBackupContent="@xml/j" android:fullBackupOnly="true" android:hardwareAccelerated="true" android:icon="@mipmap/c" android:label="Dotsy Mod" android:largeHeap="true" android:launchMode="singleInstance" android:manageSpaceActivity="com.ss.android.ugc.aweme.setting.page.diskmanager.SystemStorageManageActivity" android:name="com.ss.android.ugc.aweme.app.host.AwemeHostApplication" android:networkSecurityConfig="@xml/w" android:persistent="false" android:requestLegacyExternalStorage="true" android:resizeableActivity="true" android:roundIcon="@mipmap/c" android:supportsRtl="true" android:theme="@style/y0" android:usesCleartextTraffic="true">
+@@ -658 +658 @@
+-        <provider android:authorities="com.zhiliaoapp.musically.androidx-startup" android:enabled="true" android:exported="false" android:name="androidx.startup.InitializationProvider">
++        <provider android:authorities="dev.dotsy.mod.androidx-startup" android:enabled="true" android:exported="false" android:name="androidx.startup.InitializationProvider">
+@@ -673 +673 @@
+-        <provider android:authorities="com.zhiliaoapp.musically.WsChannelMultiProcessSharedProvider;com.zhiliaoapp.musically.ttlive_provider;com.ss.android.common.multiprocess.SHARE_PROVIDER_AUTHORITY1233.margyt;com.zhiliaoapp.musically.push.SHARE_PROVIDER_AUTHORITY;com.zhiliaoapp.musically.bdinstall.provider;com.zhiliaoapp.musically.push.settings;com.zhiliaoapp.musically.auth_token.SHARE_PROVIDER_AUTHORITY;com.zhiliaoapp.musically.dynamic.provider;com.zhiliaoapp.musically.resources.AndroidContextProvider;com.zhiliaoapp.musically.mlkitinitprovider" android:exported="false" android:multiprocess="true" android:name="com.ss.android.ugc.aweme.crash.cp.ShellProvider">
++        <provider android:authorities="dev.dotsy.mod.WsChannelMultiProcessSharedProvider;dev.dotsy.mod.ttlive_provider;com.ss.android.common.multiprocess.SHARE_PROVIDER_AUTHORITY1233.margyt.dotsy;dev.dotsy.mod.push.SHARE_PROVIDER_AUTHORITY;dev.dotsy.mod.bdinstall.provider;dev.dotsy.mod.push.settings;dev.dotsy.mod.auth_token.SHARE_PROVIDER_AUTHORITY;dev.dotsy.mod.dynamic.provider;dev.dotsy.mod.resources.AndroidContextProvider;dev.dotsy.mod.mlkitinitprovider" android:exported="false" android:multiprocess="true" android:name="com.ss.android.ugc.aweme.crash.cp.ShellProvider">
+@@ -676 +676 @@
+-        <provider android:authorities="com.zhiliaoapp.musically.provider.ttreferrer;com.zhiliaoapp.musically.provider.drama.ttreferrer;com.zhiliaoapp.musically.preinstall.attribution" android:exported="true" android:name="com.ss.android.ugc.aweme.crash.cp.ExportedShellProvider"/>
++        <provider android:authorities="dev.dotsy.mod.provider.ttreferrer;dev.dotsy.mod.provider.drama.ttreferrer;dev.dotsy.mod.preinstall.attribution" android:exported="true" android:name="com.ss.android.ugc.aweme.crash.cp.ExportedShellProvider"/>
+@@ -830,3 +830,3 @@
+-        <provider android:authorities="com.zhiliaoapp.musically.wallpapercaller" android:exported="true" android:name="com.ss.android.ugc.aweme.livewallpaper.WallPaperDataProvider" android:permission="com.zhiliaoapp.musically.permission.wallpaper"/>
+-        <provider android:authorities="com.zhiliaoapp.musically.provider.onetaplogintoken" android:exported="true" android:name="com.ss.android.ugc.aweme.account.provider.OneTapLoginTokenProvider" android:writePermission="com.zhiliaoapp.musically.permission.WRITE_OTL_TOKEN"/>
+-        <provider android:authorities="com.zhiliaoapp.musically.provider.account_info" android:exported="true" android:name="com.ss.android.ugc.aweme.account.provider.AccountInfoProvider" android:process=":account" android:writePermission="com.zhiliaoapp.musically.permission.WRITE_OTL_TOKEN"/>
++        <provider android:authorities="dev.dotsy.mod.wallpapercaller" android:exported="true" android:name="com.ss.android.ugc.aweme.livewallpaper.WallPaperDataProvider" android:permission="dev.dotsy.mod.permission.wallpaper"/>
++        <provider android:authorities="dev.dotsy.mod.provider.onetaplogintoken" android:exported="true" android:name="com.ss.android.ugc.aweme.account.provider.OneTapLoginTokenProvider" android:writePermission="dev.dotsy.mod.permission.WRITE_OTL_TOKEN"/>
++        <provider android:authorities="dev.dotsy.mod.provider.account_info" android:exported="true" android:name="com.ss.android.ugc.aweme.account.provider.AccountInfoProvider" android:process=":account" android:writePermission="dev.dotsy.mod.permission.WRITE_OTL_TOKEN"/>
+@@ -897 +897 @@
+-        <provider android:authorities="com.zhiliaoapp.musically.fileprovider" android:exported="false" android:grantUriPermissions="true" android:name="androidx.core.content.FileProvider">
++        <provider android:authorities="dev.dotsy.mod.fileprovider" android:exported="false" android:grantUriPermissions="true" android:name="androidx.core.content.FileProvider">
+@@ -900 +900 @@
+-        <provider android:authorities="com.zhiliaoapp.musically.firebaseinitprovider" android:directBootAware="true" android:enabled="false" android:exported="false" android:initOrder="100" android:name="com.google.firebase.provider.FirebaseInitProvider"/>
++        <provider android:authorities="dev.dotsy.mod.firebaseinitprovider" android:directBootAware="true" android:enabled="false" android:exported="false" android:initOrder="100" android:name="com.google.firebase.provider.FirebaseInitProvider"/>
+@@ -964 +964 @@
+-                <action android:name="com.zhiliaoapp.musically.systemshare.targetchosen.action"/>
++                <action android:name="dev.dotsy.mod.systemshare.targetchosen.action"/>
+@@ -969 +969 @@
+-                <action android:name="com.zhiliaoapp.musically.action.PUSH_CUSTOM_ACTION"/>
++                <action android:name="dev.dotsy.mod.action.PUSH_CUSTOM_ACTION"/>
+@@ -1078 +1078 @@
+-                <action android:name="com.zhiliaoapp.musically.pushsdk.action"/>
++                <action android:name="dev.dotsy.mod.pushsdk.action"/>
+@@ -1098 +1098 @@
+-                <action android:name="com.zhiliaoapp.musically.action.PUSH_DISLIKE"/>
++                <action android:name="dev.dotsy.mod.action.PUSH_DISLIKE"/>
+@@ -1103 +1103 @@
+-                <action android:name="com.zhiliaoapp.musically.action.PUSH_DIRECT_REPLY"/>
++                <action android:name="dev.dotsy.mod.action.PUSH_DIRECT_REPLY"/>
+@@ -1183 +1183 @@
+-        <provider android:authorities="com.zhiliaoapp.musically.RestartContentProvider" android:exported="false" android:name="com.ss.android.ugc.aweme.memory.kill.RestartContentProvider"/>
++        <provider android:authorities="dev.dotsy.mod.RestartContentProvider" android:exported="false" android:name="com.ss.android.ugc.aweme.memory.kill.RestartContentProvider"/>
+@@ -1780 +1780 @@
+-                <action android:name="com.zhiliaoapp.musically.action.PUSH_DIRECT_REPLY_CONTENT_ACHIEVE"/>
++                <action android:name="dev.dotsy.mod.action.PUSH_DIRECT_REPLY_CONTENT_ACHIEVE"/>
+@@ -2080 +2080 @@
+-                <action android:name="com.zhiliaoapp.musically.APP_RESOURCE_UPDATE"/>
++                <action android:name="dev.dotsy.mod.APP_RESOURCE_UPDATE"/>
+@@ -2246 +2246 @@
+-        <activity android:excludeFromRecents="true" android:exported="true" android:launchMode="singleTop" android:name="com.zhiliaoapp.musically.openauthorize.AwemeAuthorizedActivity" android:screenOrientation="portrait" android:taskAffinity="com.zhiliaoapp.musically.authorize">
++        <activity android:excludeFromRecents="true" android:exported="true" android:launchMode="singleTop" android:name="com.zhiliaoapp.musically.openauthorize.AwemeAuthorizedActivity" android:screenOrientation="portrait" android:taskAffinity="dev.dotsy.mod.authorize">
+@@ -2250,4 +2250,4 @@
+-        <activity android:excludeFromRecents="true" android:exported="true" android:launchMode="singleTop" android:name="com.aweme.account.login.OTLIntentHandlerActivity" android:screenOrientation="portrait" android:taskAffinity="com.zhiliaoapp.musically.otl">
+-            <property android:name="android.window.PROPERTY_COMPAT_ALLOW_RESTRICTED_RESIZABILITY" android:value="true"/>
+-        </activity>
+-        <provider android:authorities="com.facebook.app.FacebookContentProvider597615686992125.margyt" android:exported="true" android:name="com.facebook.FacebookContentProvider"/>
++        <activity android:excludeFromRecents="true" android:exported="true" android:launchMode="singleTop" android:name="com.aweme.account.login.OTLIntentHandlerActivity" android:screenOrientation="portrait" android:taskAffinity="dev.dotsy.mod.otl">
++            <property android:name="android.window.PROPERTY_COMPAT_ALLOW_RESTRICTED_RESIZABILITY" android:value="true"/>
++        </activity>
++        <provider android:authorities="com.facebook.app.FacebookContentProvider597615686992125.margyt.dotsy" android:exported="true" android:name="com.facebook.FacebookContentProvider"/>
+@@ -2883 +2883 @@
+-        <provider android:authorities="com.zhiliaoapp.musically.SecShareProviderAuthority" android:exported="true" android:name="com.ss.android.account.share.data.write.provider.SecShareDataProvider"/>
++        <provider android:authorities="dev.dotsy.mod.SecShareProviderAuthority" android:exported="true" android:name="com.ss.android.account.share.data.write.provider.SecShareDataProvider"/>
+@@ -2900 +2900 @@
+-                <category android:name="com.zhiliaoapp.musically"/>
++                <category android:name="dev.dotsy.mod"/>
+@@ -3117,6 +3117,6 @@
+-        <activity android:exported="true" android:label="MargyT settings" android:name="cat.narezany.margyt.SettingsActivity" android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar"/>
+-        <activity android:exported="true" android:label="MargyT settings" android:name="cat.narezany.margyt.StoreActivity" android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar"/>
+-        <activity android:exported="true" android:label="MargyT settings" android:name="cat.narezany.margyt.PluginEditorActivity" android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar"/>
+-        <activity android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize" android:exported="true" android:label="MargyT settings" android:name="cat.narezany.margyt.PartyActivity" android:screenOrientation="sensorLandscape" android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen"/>
+-        <activity android:exported="true" android:label="MargyT settings" android:name="cat.narezany.margyt.DevLinkActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+-        <activity android:exported="true" android:label="Плагин MargyT" android:name="cat.narezany.margyt.PluginOpenActivity" android:theme="@android:style/Theme.NoDisplay">
++        <activity android:exported="true" android:label="Dotsy Mod" android:name="cat.narezany.margyt.SettingsActivity" android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar"/>
++        <activity android:exported="true" android:label="Dotsy Mod" android:name="cat.narezany.margyt.StoreActivity" android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar"/>
++        <activity android:exported="true" android:label="Dotsy Mod" android:name="cat.narezany.margyt.PluginEditorActivity" android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar"/>
++        <activity android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize" android:exported="true" android:label="Dotsy Mod" android:name="cat.narezany.margyt.PartyActivity" android:screenOrientation="sensorLandscape" android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen"/>
++        <activity android:exported="true" android:label="Dotsy Mod" android:name="cat.narezany.margyt.DevLinkActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
++        <activity android:exported="true" android:label="Плагин Dotsy Mod" android:name="cat.narezany.margyt.PluginOpenActivity" android:theme="@android:style/Theme.NoDisplay">
+@@ -3156,2 +3156,2 @@
+-        <provider android:authorities="com.zhiliaoapp.musically.margyt" android:exported="false" android:grantUriPermissions="true" android:name="cat.narezany.margyt.MargyProvider"/>
+-        <activity-alias android:enabled="false" android:exported="true" android:icon="@margyt:mipmap/grafiti" android:label="MargyT" android:name="cat.narezany.margyt.Icon0" android:roundIcon="@margyt:mipmap/grafiti" android:targetActivity="com.ss.android.ugc.aweme.main.MainActivity">
++        <provider android:authorities="dev.dotsy.mod.margyt" android:exported="false" android:grantUriPermissions="true" android:name="cat.narezany.margyt.MargyProvider"/>
++        <activity-alias android:enabled="false" android:exported="true" android:icon="@margyt:mipmap/grafiti" android:label="Dotsy Mod" android:name="cat.narezany.margyt.Icon0" android:roundIcon="@margyt:mipmap/grafiti" android:targetActivity="com.ss.android.ugc.aweme.main.MainActivity">
+@@ -3163 +3163 @@
+-        <activity-alias android:enabled="false" android:exported="true" android:icon="@margyt:mipmap/APKTOOL_RENAMED_0x30010001" android:label="MargyT" android:name="cat.narezany.margyt.Icon1" android:roundIcon="@margyt:mipmap/APKTOOL_RENAMED_0x30010001" android:targetActivity="com.ss.android.ugc.aweme.main.MainActivity">
++        <activity-alias android:enabled="false" android:exported="true" android:icon="@margyt:mipmap/APKTOOL_RENAMED_0x30010001" android:label="Dotsy Mod" android:name="cat.narezany.margyt.Icon1" android:roundIcon="@margyt:mipmap/APKTOOL_RENAMED_0x30010001" android:targetActivity="com.ss.android.ugc.aweme.main.MainActivity">
+@@ -3169 +3169 @@
+-        <activity-alias android:enabled="false" android:exported="true" android:icon="@margyt:mipmap/APKTOOL_RENAMED_0x30010002" android:label="MargyT" android:name="cat.narezany.margyt.Icon2" android:roundIcon="@margyt:mipmap/APKTOOL_RENAMED_0x30010002" android:targetActivity="com.ss.android.ugc.aweme.main.MainActivity">
++        <activity-alias android:enabled="false" android:exported="true" android:icon="@margyt:mipmap/APKTOOL_RENAMED_0x30010002" android:label="Dotsy Mod" android:name="cat.narezany.margyt.Icon2" android:roundIcon="@margyt:mipmap/APKTOOL_RENAMED_0x30010002" android:targetActivity="com.ss.android.ugc.aweme.main.MainActivity">
+@@ -3175 +3175 @@
+-        <activity-alias android:enabled="false" android:exported="true" android:icon="@margyt:mipmap/APKTOOL_RENAMED_0x30010003" android:label="MargyT" android:name="cat.narezany.margyt.Icon3" android:roundIcon="@margyt:mipmap/APKTOOL_RENAMED_0x30010003" android:targetActivity="com.ss.android.ugc.aweme.main.MainActivity">
++        <activity-alias android:enabled="false" android:exported="true" android:icon="@margyt:mipmap/APKTOOL_RENAMED_0x30010003" android:label="Dotsy Mod" android:name="cat.narezany.margyt.Icon3" android:roundIcon="@margyt:mipmap/APKTOOL_RENAMED_0x30010003" android:targetActivity="com.ss.android.ugc.aweme.main.MainActivity">
+@@ -3181 +3181 @@
+-        <activity-alias android:enabled="false" android:exported="true" android:icon="@margyt:mipmap/APKTOOL_RENAMED_0x30010004" android:label="MargyT" android:name="cat.narezany.margyt.Icon4" android:roundIcon="@margyt:mipmap/APKTOOL_RENAMED_0x30010004" android:targetActivity="com.ss.android.ugc.aweme.main.MainActivity">
++        <activity-alias android:enabled="false" android:exported="true" android:icon="@margyt:mipmap/APKTOOL_RENAMED_0x30010004" android:label="Dotsy Mod" android:name="cat.narezany.margyt.Icon4" android:roundIcon="@margyt:mipmap/APKTOOL_RENAMED_0x30010004" android:targetActivity="com.ss.android.ugc.aweme.main.MainActivity">
+@@ -3187 +3187 @@
+-        <activity-alias android:enabled="false" android:exported="true" android:icon="@margyt:mipmap/APKTOOL_RENAMED_0x30010005" android:label="MargyT" android:name="cat.narezany.margyt.Icon5" android:roundIcon="@margyt:mipmap/APKTOOL_RENAMED_0x30010005" android:targetActivity="com.ss.android.ugc.aweme.main.MainActivity">
++        <activity-alias android:enabled="false" android:exported="true" android:icon="@margyt:mipmap/APKTOOL_RENAMED_0x30010005" android:label="Dotsy Mod" android:name="cat.narezany.margyt.Icon5" android:roundIcon="@margyt:mipmap/APKTOOL_RENAMED_0x30010005" android:targetActivity="com.ss.android.ugc.aweme.main.MainActivity">
+@@ -3193 +3193 @@
+-        <activity-alias android:enabled="false" android:exported="true" android:icon="@margyt:mipmap/APKTOOL_RENAMED_0x30010006" android:label="MargyT" android:name="cat.narezany.margyt.Icon6" android:roundIcon="@margyt:mipmap/APKTOOL_RENAMED_0x30010006" android:targetActivity="com.ss.android.ugc.aweme.main.MainActivity">
++        <activity-alias android:enabled="false" android:exported="true" android:icon="@margyt:mipmap/APKTOOL_RENAMED_0x30010006" android:label="Dotsy Mod" android:name="cat.narezany.margyt.Icon6" android:roundIcon="@margyt:mipmap/APKTOOL_RENAMED_0x30010006" android:targetActivity="com.ss.android.ugc.aweme.main.MainActivity">
+@@ -3199 +3199 @@
+-        <activity-alias android:enabled="false" android:exported="true" android:icon="@margyt:mipmap/APKTOOL_RENAMED_0x30010007" android:label="MargyT" android:name="cat.narezany.margyt.Icon7" android:roundIcon="@margyt:mipmap/APKTOOL_RENAMED_0x30010007" android:targetActivity="com.ss.android.ugc.aweme.main.MainActivity">
++        <activity-alias android:enabled="false" android:exported="true" android:icon="@margyt:mipmap/APKTOOL_RENAMED_0x30010007" android:label="Dotsy Mod" android:name="cat.narezany.margyt.Icon7" android:roundIcon="@margyt:mipmap/APKTOOL_RENAMED_0x30010007" android:targetActivity="com.ss.android.ugc.aweme.main.MainActivity">
+@@ -3205 +3205 @@
+-        <activity-alias android:enabled="false" android:exported="true" android:icon="@margyt:mipmap/APKTOOL_RENAMED_0x30010008" android:label="MargyT" android:name="cat.narezany.margyt.Icon8" android:roundIcon="@margyt:mipmap/APKTOOL_RENAMED_0x30010008" android:targetActivity="com.ss.android.ugc.aweme.main.MainActivity">
++        <activity-alias android:enabled="false" android:exported="true" android:icon="@margyt:mipmap/APKTOOL_RENAMED_0x30010008" android:label="Dotsy Mod" android:name="cat.narezany.margyt.Icon8" android:roundIcon="@margyt:mipmap/APKTOOL_RENAMED_0x30010008" android:targetActivity="com.ss.android.ugc.aweme.main.MainActivity">
+@@ -3211 +3211 @@
+-        <activity-alias android:enabled="false" android:exported="true" android:icon="@margyt:mipmap/APKTOOL_RENAMED_0x30010009" android:label="MargyT" android:name="cat.narezany.margyt.Icon9" android:roundIcon="@margyt:mipmap/APKTOOL_RENAMED_0x30010009" android:targetActivity="com.ss.android.ugc.aweme.main.MainActivity">
++        <activity-alias android:enabled="false" android:exported="true" android:icon="@margyt:mipmap/APKTOOL_RENAMED_0x30010009" android:label="Dotsy Mod" android:name="cat.narezany.margyt.Icon9" android:roundIcon="@margyt:mipmap/APKTOOL_RENAMED_0x30010009" android:targetActivity="com.ss.android.ugc.aweme.main.MainActivity">
+@@ -3217 +3217 @@
+-        <activity-alias android:enabled="false" android:exported="true" android:icon="@margyt:mipmap/APKTOOL_RENAMED_0x3001000a" android:label="MargyT" android:name="cat.narezany.margyt.Icon10" android:roundIcon="@margyt:mipmap/APKTOOL_RENAMED_0x3001000a" android:targetActivity="com.ss.android.ugc.aweme.main.MainActivity">
++        <activity-alias android:enabled="false" android:exported="true" android:icon="@margyt:mipmap/APKTOOL_RENAMED_0x3001000a" android:label="Dotsy Mod" android:name="cat.narezany.margyt.Icon10" android:roundIcon="@margyt:mipmap/APKTOOL_RENAMED_0x3001000a" android:targetActivity="com.ss.android.ugc.aweme.main.MainActivity">
+@@ -3223 +3223 @@
+-        <activity-alias android:enabled="false" android:exported="true" android:icon="@margyt:mipmap/APKTOOL_RENAMED_0x3001000b" android:label="MargyT" android:name="cat.narezany.margyt.Icon11" android:roundIcon="@margyt:mipmap/APKTOOL_RENAMED_0x3001000b" android:targetActivity="com.ss.android.ugc.aweme.main.MainActivity">
++        <activity-alias android:enabled="false" android:exported="true" android:icon="@margyt:mipmap/APKTOOL_RENAMED_0x3001000b" android:label="Dotsy Mod" android:name="cat.narezany.margyt.Icon11" android:roundIcon="@margyt:mipmap/APKTOOL_RENAMED_0x3001000b" android:targetActivity="com.ss.android.ugc.aweme.main.MainActivity">
+@@ -3229 +3229 @@
+-        <activity-alias android:enabled="false" android:exported="true" android:icon="@margyt:mipmap/APKTOOL_RENAMED_0x3001000c" android:label="MargyT" android:name="cat.narezany.margyt.Icon12" android:roundIcon="@margyt:mipmap/APKTOOL_RENAMED_0x3001000c" android:targetActivity="com.ss.android.ugc.aweme.main.MainActivity">
++        <activity-alias android:enabled="false" android:exported="true" android:icon="@margyt:mipmap/APKTOOL_RENAMED_0x3001000c" android:label="Dotsy Mod" android:name="cat.narezany.margyt.Icon12" android:roundIcon="@margyt:mipmap/APKTOOL_RENAMED_0x3001000c" android:targetActivity="com.ss.android.ugc.aweme.main.MainActivity">
+@@ -3235 +3235 @@
+-        <activity-alias android:enabled="false" android:exported="true" android:icon="@margyt:mipmap/APKTOOL_RENAMED_0x3001000d" android:label="MargyT" android:name="cat.narezany.margyt.Icon13" android:roundIcon="@margyt:mipmap/APKTOOL_RENAMED_0x3001000d" android:targetActivity="com.ss.android.ugc.aweme.main.MainActivity">
++        <activity-alias android:enabled="false" android:exported="true" android:icon="@margyt:mipmap/APKTOOL_RENAMED_0x3001000d" android:label="Dotsy Mod" android:name="cat.narezany.margyt.Icon13" android:roundIcon="@margyt:mipmap/APKTOOL_RENAMED_0x3001000d" android:targetActivity="com.ss.android.ugc.aweme.main.MainActivity">
+@@ -3241 +3241 @@
+-        <activity-alias android:enabled="false" android:exported="true" android:icon="@margyt:mipmap/APKTOOL_RENAMED_0x3001000e" android:label="MargyT" android:name="cat.narezany.margyt.Icon14" android:roundIcon="@margyt:mipmap/APKTOOL_RENAMED_0x3001000e" android:targetActivity="com.ss.android.ugc.aweme.main.MainActivity">
++        <activity-alias android:enabled="false" android:exported="true" android:icon="@margyt:mipmap/APKTOOL_RENAMED_0x3001000e" android:label="Dotsy Mod" android:name="cat.narezany.margyt.Icon14" android:roundIcon="@margyt:mipmap/APKTOOL_RENAMED_0x3001000e" android:targetActivity="com.ss.android.ugc.aweme.main.MainActivity">
+@@ -3247 +3247 @@
+-        <activity-alias android:enabled="false" android:exported="true" android:icon="@margyt:mipmap/APKTOOL_RENAMED_0x3001000f" android:label="MargyT" android:name="cat.narezany.margyt.Icon15" android:roundIcon="@margyt:mipmap/APKTOOL_RENAMED_0x3001000f" android:targetActivity="com.ss.android.ugc.aweme.main.MainActivity">
++        <activity-alias android:enabled="false" android:exported="true" android:icon="@margyt:mipmap/APKTOOL_RENAMED_0x3001000f" android:label="Dotsy Mod" android:name="cat.narezany.margyt.Icon15" android:roundIcon="@margyt:mipmap/APKTOOL_RENAMED_0x3001000f" android:targetActivity="com.ss.android.ugc.aweme.main.MainActivity">
+@@ -3253 +3253 @@
+-        <activity-alias android:enabled="false" android:exported="true" android:icon="@margyt:mipmap/APKTOOL_RENAMED_0x30010010" android:label="MargyT" android:name="cat.narezany.margyt.Icon16" android:roundIcon="@margyt:mipmap/APKTOOL_RENAMED_0x30010010" android:targetActivity="com.ss.android.ugc.aweme.main.MainActivity">
++        <activity-alias android:enabled="false" android:exported="true" android:icon="@margyt:mipmap/APKTOOL_RENAMED_0x30010010" android:label="Dotsy Mod" android:name="cat.narezany.margyt.Icon16" android:roundIcon="@margyt:mipmap/APKTOOL_RENAMED_0x30010010" android:targetActivity="com.ss.android.ugc.aweme.main.MainActivity">
+@@ -3259 +3259 @@
+-        <activity-alias android:enabled="false" android:exported="true" android:icon="@margyt:mipmap/APKTOOL_RENAMED_0x30010011" android:label="MargyT" android:name="cat.narezany.margyt.Icon17" android:roundIcon="@margyt:mipmap/APKTOOL_RENAMED_0x30010011" android:targetActivity="com.ss.android.ugc.aweme.main.MainActivity">
++        <activity-alias android:enabled="false" android:exported="true" android:icon="@margyt:mipmap/APKTOOL_RENAMED_0x30010011" android:label="Dotsy Mod" android:name="cat.narezany.margyt.Icon17" android:roundIcon="@margyt:mipmap/APKTOOL_RENAMED_0x30010011" android:targetActivity="com.ss.android.ugc.aweme.main.MainActivity">
+@@ -3265 +3265 @@
+-        <activity-alias android:enabled="false" android:exported="true" android:icon="@margyt:mipmap/APKTOOL_RENAMED_0x30010012" android:label="MargyT" android:name="cat.narezany.margyt.Icon18" android:roundIcon="@margyt:mipmap/APKTOOL_RENAMED_0x30010012" android:targetActivity="com.ss.android.ugc.aweme.main.MainActivity">
++        <activity-alias android:enabled="false" android:exported="true" android:icon="@margyt:mipmap/APKTOOL_RENAMED_0x30010012" android:label="Dotsy Mod" android:name="cat.narezany.margyt.Icon18" android:roundIcon="@margyt:mipmap/APKTOOL_RENAMED_0x30010012" android:targetActivity="com.ss.android.ugc.aweme.main.MainActivity">
+@@ -3271 +3271 @@
+-        <activity-alias android:enabled="false" android:exported="true" android:icon="@margyt:mipmap/APKTOOL_RENAMED_0x30010013" android:label="MargyT" android:name="cat.narezany.margyt.Icon19" android:roundIcon="@margyt:mipmap/APKTOOL_RENAMED_0x30010013" android:targetActivity="com.ss.android.ugc.aweme.main.MainActivity">
++        <activity-alias android:enabled="false" android:exported="true" android:icon="@margyt:mipmap/APKTOOL_RENAMED_0x30010013" android:label="Dotsy Mod" android:name="cat.narezany.margyt.Icon19" android:roundIcon="@margyt:mipmap/APKTOOL_RENAMED_0x30010013" android:targetActivity="com.ss.android.ugc.aweme.main.MainActivity">
+@@ -3277 +3277 @@
+-        <activity-alias android:enabled="false" android:exported="true" android:icon="@margyt:mipmap/APKTOOL_RENAMED_0x30010014" android:label="MargyT" android:name="cat.narezany.margyt.Icon20" android:roundIcon="@margyt:mipmap/APKTOOL_RENAMED_0x30010014" android:targetActivity="com.ss.android.ugc.aweme.main.MainActivity">
++        <activity-alias android:enabled="false" android:exported="true" android:icon="@margyt:mipmap/APKTOOL_RENAMED_0x30010014" android:label="Dotsy Mod" android:name="cat.narezany.margyt.Icon20" android:roundIcon="@margyt:mipmap/APKTOOL_RENAMED_0x30010014" android:targetActivity="com.ss.android.ugc.aweme.main.MainActivity">
+@@ -3283 +3283 @@
+-        <activity-alias android:enabled="false" android:exported="true" android:icon="@margyt:mipmap/APKTOOL_RENAMED_0x30010015" android:label="MargyT" android:name="cat.narezany.margyt.Icon21" android:roundIcon="@margyt:mipmap/APKTOOL_RENAMED_0x30010015" android:targetActivity="com.ss.android.ugc.aweme.main.MainActivity">
++        <activity-alias android:enabled="false" android:exported="true" android:icon="@margyt:mipmap/APKTOOL_RENAMED_0x30010015" android:label="Dotsy Mod" android:name="cat.narezany.margyt.Icon21" android:roundIcon="@margyt:mipmap/APKTOOL_RENAMED_0x30010015" android:targetActivity="com.ss.android.ugc.aweme.main.MainActivity">
+@@ -3289 +3289 @@
+-        <activity-alias android:enabled="false" android:exported="true" android:icon="@margyt:mipmap/APKTOOL_RENAMED_0x30010016" android:label="MargyT" android:name="cat.narezany.margyt.Icon22" android:roundIcon="@margyt:mipmap/APKTOOL_RENAMED_0x30010016" android:targetActivity="com.ss.android.ugc.aweme.main.MainActivity">
++        <activity-alias android:enabled="false" android:exported="true" android:icon="@margyt:mipmap/APKTOOL_RENAMED_0x30010016" android:label="Dotsy Mod" android:name="cat.narezany.margyt.Icon22" android:roundIcon="@margyt:mipmap/APKTOOL_RENAMED_0x30010016" android:targetActivity="com.ss.android.ugc.aweme.main.MainActivity">
+@@ -3295 +3295 @@
+-        <activity-alias android:enabled="false" android:exported="true" android:icon="@margyt:mipmap/APKTOOL_RENAMED_0x30010017" android:label="MargyT" android:name="cat.narezany.margyt.Icon23" android:roundIcon="@margyt:mipmap/APKTOOL_RENAMED_0x30010017" android:targetActivity="com.ss.android.ugc.aweme.main.MainActivity">
++        <activity-alias android:enabled="false" android:exported="true" android:icon="@margyt:mipmap/APKTOOL_RENAMED_0x30010017" android:label="Dotsy Mod" android:name="cat.narezany.margyt.Icon23" android:roundIcon="@margyt:mipmap/APKTOOL_RENAMED_0x30010017" android:targetActivity="com.ss.android.ugc.aweme.main.MainActivity">
+@@ -3301 +3301 @@
+-        <activity-alias android:enabled="true" android:exported="true" android:icon="@mipmap/c" android:label="MargyT" android:name="cat.narezany.margyt.IconDefault" android:roundIcon="@mipmap/c" android:targetActivity="com.ss.android.ugc.aweme.main.MainActivity">
++        <activity-alias android:enabled="true" android:exported="true" android:icon="@mipmap/c" android:label="Dotsy Mod" android:name="cat.narezany.margyt.IconDefault" android:roundIcon="@mipmap/c" android:targetActivity="com.ss.android.ugc.aweme.main.MainActivity">
